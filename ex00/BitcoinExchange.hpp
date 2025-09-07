@@ -22,6 +22,7 @@
 # include <cstdlib>
 # include <climits>
 # include <cerrno>
+# include <limits>
 
 class BitcoinExchange
 {
