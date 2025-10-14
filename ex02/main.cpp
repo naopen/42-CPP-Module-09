@@ -58,8 +58,9 @@ static void printContainer(const Container& container, const std::string& prefix
 {
 	std::cout << prefix;
 	
-	// Limit output for large containers
-	std::size_t limit = (container.size() > 5) ? 4 : container.size();
+	// Display all elements for small/medium containers (<=20 elements)
+	// For large containers (>20 elements), show first 4 elements only
+	std::size_t limit = (container.size() > 20) ? 4 : container.size();
 	
 	for (std::size_t i = 0; i < limit; ++i)
 	{
@@ -68,7 +69,7 @@ static void printContainer(const Container& container, const std::string& prefix
 		std::cout << container[i];
 	}
 	
-	if (container.size() > 5)
+	if (container.size() > 20)
 		std::cout << " [...]";
 	
 	std::cout << std::endl;
