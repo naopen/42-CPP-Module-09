@@ -96,30 +96,38 @@ int main(int argc, char** argv)
 		
 		// Display before sorting
 		printContainer(vec, "Before: ");
-		
+
 		// Sort vector and measure time
+		PmergeMe::comparisonCount = 0;
 		clock_t startVec = clock();
 		PmergeMe::sort(vec);
 		clock_t endVec = clock();
 		double timeVec = static_cast<double>(endVec - startVec) / CLOCKS_PER_SEC * 1000000.0;
+		std::size_t vecComparisons = PmergeMe::comparisonCount;
 		
 		// Sort deque and measure time
+		PmergeMe::comparisonCount = 0;
 		clock_t startDeq = clock();
 		PmergeMe::sort(deq);
 		clock_t endDeq = clock();
 		double timeDeq = static_cast<double>(endDeq - startDeq) / CLOCKS_PER_SEC * 1000000.0;
+		std::size_t deqComparisons = PmergeMe::comparisonCount;
 		
 		// Display after sorting
 		printContainer(vec, "After: ");
 		
 		// Display timing information
-		std::cout << "Time to process a range of " << std::setw(5) << vec.size() 
-				  << " elements with std::vector : " 
+		std::cout << "Time to process a range of " << std::setw(5) << vec.size()
+				  << " elements with std::vector : "
 				  << std::fixed << std::setprecision(5) << timeVec << " us" << std::endl;
-		
-		std::cout << "Time to process a range of " << std::setw(5) << deq.size() 
-				  << " elements with std::deque  : " 
+
+		std::cout << "Time to process a range of " << std::setw(5) << deq.size()
+				  << " elements with std::deque  : "
 				  << std::fixed << std::setprecision(5) << timeDeq << " us" << std::endl;
+
+		// Display comparison counts
+		std::cout << "Comparisons with std::vector : " << vecComparisons << std::endl;
+		std::cout << "Comparisons with std::deque  : " << deqComparisons << std::endl;
 		
 		// Verify both containers are sorted correctly and contain the same elements
 		for (std::size_t i = 1; i < vec.size(); ++i)

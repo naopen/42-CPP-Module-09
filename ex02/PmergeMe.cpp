@@ -12,6 +12,9 @@
 
 #include "PmergeMe.hpp"
 
+// Initialize static comparison counter
+size_t PmergeMe::comparisonCount = 0;
+
 // ========== Orthodox Canonical Form ==========
 
 PmergeMe::PmergeMe()

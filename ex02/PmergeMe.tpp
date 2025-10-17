@@ -18,9 +18,21 @@ template<typename T, typename Compare>
 void PmergeMe::binaryInsertion(std::vector<T>& v, std::size_t endIndex,
                                const T& value, Compare comp)
 {
-	typename std::vector<T>::iterator it = 
-		std::lower_bound(v.begin(), v.begin() + endIndex, value, comp);
-	v.insert(it, value);
+	// Manual binary search to count comparisons
+	std::size_t left = 0;
+	std::size_t right = endIndex;
+
+	while (left < right)
+	{
+		std::size_t mid = left + (right - left) / 2;
+		++comparisonCount;
+		if (comp(v[mid], value))
+			left = mid + 1;
+		else
+			right = mid;
+	}
+
+	v.insert(v.begin() + left, value);
 }
 
 // Jacobsthal-based insertion order
@@ -40,12 +52,17 @@ void PmergeMe::insertion(std::vector<GroupIterator<Iterator> >& sortedGroups,
 		return;
 	
 	// Insert second element (special case with limited positions)
+	++comparisonCount;
 	if (*toBeInserted[1] < *sortedGroups[0])
 		sortedGroups.insert(sortedGroups.begin(), toBeInserted[1]);
-	else if (*toBeInserted[1] < *sortedGroups[1])
-		sortedGroups.insert(sortedGroups.begin() + 1, toBeInserted[1]);
 	else
-		sortedGroups.insert(sortedGroups.begin() + 2, toBeInserted[1]);
+	{
+		++comparisonCount;
+		if (*toBeInserted[1] < *sortedGroups[1])
+			sortedGroups.insert(sortedGroups.begin() + 1, toBeInserted[1]);
+		else
+			sortedGroups.insert(sortedGroups.begin() + 2, toBeInserted[1]);
+	}
 	binarySearchEndIndex = std::min(binarySearchEndIndex + 2, sortedGroups.size());
 	
 	// Jacobsthal-based insertion for remaining elements
@@ -90,6 +107,7 @@ void PmergeMe::mergeInsertionSort(GroupIterator<Iterator> begin,
 	for (GroupIterator<Iterator> it = begin; it != pairEnd; it += 2)
 	{
 		// Ensure larger element is second in each pair
+		++comparisonCount;
 		if (GroupIterator<Iterator>::compare(it + 1, it))
 			it.iter_swap(it + 1);
 	}

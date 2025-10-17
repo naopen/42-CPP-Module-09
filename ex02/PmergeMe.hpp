@@ -30,6 +30,9 @@
 
 class PmergeMe
 {
+public:
+	static size_t comparisonCount;
+
 private:
 	// GroupIteratorテンプレートクラス
 	// Ford-Johnsonアルゴリズムの核心：要素をグループとして扱う
